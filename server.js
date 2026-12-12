@@ -251,9 +251,11 @@ async function probeAwsHost(host) {
 }
 
 function runProbe(host) {
-  return host.mode === 'instabox' ? probeInstabox(host)
-    : host.mode === 'aws' ? probeAwsHost(host)
-      : probeHost(host);
+  if (host.mode === 'instabox') return probeInstabox(host);
+  if (host.mode === 'aws') return probeAwsHost(host);
+  // ssh 模式若显式填了 sshHost，直接按 host/user/key 连，不必先在 ~/.ssh/config 里加别名
+  const t = host.mode === 'ssh' ? awsSshTarget(host) : null;
+  return probeHost(host, t ? { target: t } : {});
 }
 async function doProbe(host, { silent = false } = {}) {
   if (probing.has(host.id)) return null;
