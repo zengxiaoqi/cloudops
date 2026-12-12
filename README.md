@@ -12,7 +12,10 @@ node server.js           # 或 npm start
 # 打开 http://127.0.0.1:7788
 ```
 
-首次启动会自动生成一批演示主机与 35 天历史账单（含 Altare、InstaBox 等条目）。演示数据仅供看板成型，接真实平台后可按需删改。想清空重来：删掉 `data/store.json` 再启动。
+首次启动会自动生成一批演示主机与 35 天历史账单（含 Altare、InstaBox 等条目）。演示数据仅供看板成型，接真实平台后可按需删改。
+
+想清空重来用 `npm run reset`（等价 `node scripts/reset-store.mjs`）：它会先打印当前数据摘要、要求手打 `reset` 确认、自动备份到 `data/store.json.bak.<时间戳>`，检测到服务在跑时会拒绝执行（除非加 `--stop`），写完打印重启命令。详见下文「数据重置」。
+
 
 ## 功能
 
@@ -108,6 +111,24 @@ Host altare-node
 **指标口径**：沙箱是共享宿主机，`/proc/stat` 读到的是整台机器的 CPU。采集脚本优先读 cgroup v2（`cpu.stat` + `cpu.max`、`memory.current/max`），把 CPU 与内存换算成**容器自身的配额占比**；磁盘只能看到宿主机 overlay，所以「磁盘 91%」是宿主机共享盘紧张，不是你的沙箱配额用满。
 
 失败最常见的四种原因：沙箱已被回收（`Connection timed out`）、`~/.ssh/config` 没有该别名、没配免密导致 `BatchMode` 直接拒绝、`ProxyCommand` 的通配 `Host` 没匹配到别名（写成 `Host altare-* *.altare.global` 才生效）。
+
+## 数据重置
+
+界面上没有「重置」按钮 —— 一次误点就会抹掉全部真实主机与账单。重置只能从命令行做：
+
+```bash
+node scripts/reset-store.mjs --dry-run   # 先看影响范围，不动任何文件
+node scripts/reset-store.mjs             # 交互式：手打 reset 确认 → 自动备份 → 写盘
+node scripts/reset-store.mjs --stop      # 服务在跑时，让脚本先停服再重置
+```
+
+它会依次：打印当前主机数/账单数/本月真实支出 → 要求输入 `reset` 两个字 → 备份到 `data/store.json.bak.<YYYY-MM-DD-HHmm>` → 原子写入 seed 数据 → 打印重启命令。
+
+**服务在跑时脚本会拒绝执行**（返回 3）：进程内存里存着旧数据，下一次采集就会把文件覆盖回去，直接改文件是无效的。
+
+回滚：`cp "data/store.json.bak.<时间戳>" "data/store.json"`，再启动服务。目录里可能有多个备份，注意指定具体某一份。
+
+`POST /api/reset` 默认返回 403；只有以 `CLOUDOPS_ALLOW_RESET=1` 启动服务时才执行，且内部也会先备份。
 
 ## 接口
 
