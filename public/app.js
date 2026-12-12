@@ -1300,7 +1300,7 @@ function renderSettings() {
         <div class="panel-head"><div class="panel-title">${ico('cloud')} 数据与安全</div></div>
         <div class="panel-body" style="display:grid;gap:12px">
           <dl class="kv">
-            <dt>数据文件</dt><dd><span class="code">cloudops/data/store.json</span></dd>
+            <dt>数据文件</dt><dd><span class="code">data/store.json</span></dd>
             <dt>存储位置</dt><dd>本机磁盘，不上传任何云端</dd>
             <dt>凭据</dt><dd>不保存任何云平台密钥；SSH 走你已有的 <span class="code">~/.ssh/config</span> 与免密登录</dd>
             <dt>采集权限</dt><dd>只读：hostname / os-release / proc / df / ps，不执行写操作</dd>
@@ -1313,10 +1313,11 @@ function renderSettings() {
         </div>
       </div>
       <div class="panel">
-        <div class="panel-head"><div class="panel-title">${ico('refresh')} 演示数据</div></div>
+        <div class="panel-head"><div class="panel-title">${ico('ext')} 数据备份</div></div>
         <div class="panel-body" style="display:grid;gap:10px">
-          <div class="setting-desc">重置会恢复初始的演示主机与 35 天账单，你自己登记的主机与改动都会被清空。</div>
-          <button class="btn danger" id="btn-reset">重置为初始演示数据</button>
+          <div class="setting-desc">主机清单与账单只存在本机 <span class="code">data/store.json</span>，不做任何云端同步。建议在改配置、迁机器前先导出一份。</div>
+          <a class="btn" href="/api/backup" download>${ico('ext')} 导出当前数据（JSON）</a>
+          <div class="setting-desc" style="font-size:11px;opacity:.75">「重置为演示数据」的入口已移除 —— 它会抹掉全部真实主机且无法撤销。确需重置请在命令行设置 <span class="code">CLOUDOPS_ALLOW_RESET=1</span> 后重启服务，服务会自动留一份备份。</div>
         </div>
       </div>
       <div class="panel">
@@ -1693,11 +1694,6 @@ function bindGlobal() {
       api('/api/budgets', { method: 'POST', body: JSON.stringify(payload) })
         .then(() => refreshState().then(() => toast('预算已保存', 'ok')))
         .catch((err) => toast(err.message, 'err'));
-      return;
-    }
-    if (e.target.closest('#btn-reset')) {
-      if (!confirm('重置会清空自建主机并恢复演示数据，确定继续？')) return;
-      api('/api/reset', { method: 'POST' }).then(() => { loadBilling().then(refreshState); toast('已重置', 'ok'); });
       return;
     }
     if (e.target.closest('.btn') && e.target.textContent.includes('SSH 配置说明')) {

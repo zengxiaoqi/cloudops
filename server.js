@@ -404,11 +404,35 @@ const server = http.createServer(async (req, res) => {
         return json(res, 200, store.data.budgets);
       }
 
+      // 导出当前数据（安全动作，替代原来的「重置」按钮）
+      if (req.method === 'GET' && pathname === '/api/backup') {
+        const body = JSON.stringify(store.data, null, 2);
+        const ts = new Date().toISOString().replace(/[:]/g, '').slice(0, 15);
+        res.writeHead(200, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Content-Disposition': `attachment; filename="cloudops-store-${ts}.json"`,
+          'Cache-Control': 'no-store',
+          'Content-Length': Buffer.byteLength(body)
+        });
+        return res.end(body);
+      }
+
+      // 危险操作：默认禁用。会清空全部真实主机与账单，且无法撤销。
+      // 确需重置时：以 CLOUDOPS_ALLOW_RESET=1 启动服务（会自动先备份一份）
       if (req.method === 'POST' && pathname === '/api/reset') {
+        if (process.env.CLOUDOPS_ALLOW_RESET !== '1') {
+          return json(res, 403, {
+            ok: false,
+            disabled: true,
+            error: '重置接口已禁用',
+            hint: '该操作会抹掉全部主机与账单，不可撤销。如确需重置，请先设置 CLOUDOPS_ALLOW_RESET=1 重启服务（会自动备份到 data/store.json.bak.*）。'
+          });
+        }
+        const bak = store.backup('bak');
         store.reset();
         sim.state.clear();
         sim.init();
-        return json(res, 200, { ok: true });
+        return json(res, 200, { ok: true, backup: bak });
       }
 
       if (req.method === 'GET' && pathname === '/api/aws/status') {

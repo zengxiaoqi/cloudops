@@ -123,11 +123,13 @@ Host altare-node
 | DELETE | `/api/hosts/:id` | 删除主机（连带账单） |
 | POST | `/api/settings` | 更新设置（autoProbe / probeIntervalSec / budgetAlertPct） |
 | POST | `/api/budgets` | 批量更新服务商预算 |
-| POST | `/api/reset` | 重置为演示数据 |
+| GET | `/api/backup` | 导出当前 `store.json` 作为附件下载 |
+| POST | `/api/reset` | 重置为演示数据 · **默认禁用（403）**，需 `CLOUDOPS_ALLOW_RESET=1` 才执行，且会先自动备份 |
 
 ## 说明与边界
 
 - 面板**不保存**任何云平台密钥。AWS / Simular 的账单与指标目前是演示数据；要接真实 API，在 `lib/` 下加一个 adapter，把 `costPerHour`/指标喂给 `Simulator.applyProbe()` 即可。
 - 「开机 / 停机」只改变本地状态，不会真的调用云 API（避免误操作真实实例）。
+- **破坏性操作默认关闭**：`POST /api/reset` 会抹掉全部主机与账单，因此默认返回 403；确需重置请以 `CLOUDOPS_ALLOW_RESET=1` 启动（会先自动备份到 `data/store.json.bak.*`）。界面上的重置按钮已移除，只保留「导出当前数据」。
 - 服务只监听 `127.0.0.1`，不对外暴露。
 - 预算按「自然月」统计；结转与预付额度未建模。
