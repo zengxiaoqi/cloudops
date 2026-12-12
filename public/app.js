@@ -1043,6 +1043,11 @@ function awsBillCard() {
   const regionCol = (ab.byRegion || []).length
     ? ab.byRegion.map((r) => rowLine(r.region === 'NoRegion' ? '全球/无区域' : r.region, usd2(r.amount))).join('')
     : '<div class="empty" style="padding:8px 0">无区域数据</div>';
+  // 全局服务（Cost Explorer 的 API 请求费、IAM、Route 53 等）都记账在 us-east-1，
+  // 这里容易误会成「在 us-east-1 又部署了东西」，所以单独提示
+  const regionHint = `<div style="font-size:10.5px;color:var(--dim);line-height:1.6;margin-top:8px">
+    全局服务（Cost Explorer API 请求费、IAM、Route&nbsp;53 等）统一记账在 <span class="code">us-east-1</span>，
+    不代表你在那个区域有实例 —— 要看实例实际在哪个区域，去「云主机」页。</div>`;
   const usageCol = (ab.usageTop || []).length
     ? ab.usageTop.map((u) => rowLine(
       u.type,
@@ -1082,10 +1087,14 @@ function awsBillCard() {
         <div style="flex:1"></div><button class="btn sm" id="aws-bill-load">刷新</button>
       </div>
       <div style="font-size:11.5px;color:var(--dim);margin-bottom:14px">${creditLine}${creditDetail} · 更新于 ${hhmm(ab.updatedAt)}${cacheNote}</div>
+      <div style="font-size:10.5px;color:var(--dim);opacity:.85;margin:-6px 0 14px;line-height:1.6">
+        Cost Explorer <b>API 按请求计费</b>（$0.01/次，一次全量回源约 6 次），控制台看是不花钱的。
+        账单数据本身每天只更新数次，所以这里缓存 6 小时；要立刻看最新点「刷新」。
+      </div>
       ${budgetBar}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px">
         <div>${colHead('按服务')}${svcCol}</div>
-        <div>${colHead('按区域')}${regionCol}</div>
+        <div>${colHead('按区域')}${regionCol}${regionHint}</div>
         <div>${colHead('用量明细（数量 / 花费）')}${usageCol}</div>
       </div>
       ${freeTierBox}

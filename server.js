@@ -19,10 +19,14 @@ const PUBLIC = path.join(__dirname, 'public');
 const store = new Store();
 const sim = new Simulator(store);
 
-// AWS 账单缓存：单次全量回源约 20s（6 次 Cost Explorer），而费用数据本身有几小时延迟，
+// AWS 账单缓存：单次全量回源约 20s（6 次 Cost Explorer 串行），而费用数据本身有几小时延迟，
 // 没必要每次打开账单页都重查。（与下方模拟账单的 billingCache() 是两回事）
+//
+// 注意：Cost Explorer **API 每次请求 $0.01**（控制台不收费，API 收）。一次回源 = 6 请求 = $0.06，
+// 所以 TTL 不能短：10 分钟意味着天天开着看就可能是几美元/月，比一台 t4g.micro 还贵。
+// 账单数据每天只更新数次，6 小时足够；需要立刻看最新就点「刷新」走 force=1。
 const awsBillCache = new Map();
-const AWS_BILL_TTL_MS = 10 * 60 * 1000;
+const AWS_BILL_TTL_MS = 6 * 60 * 60 * 1000;
 
 // Kaggle 配额/notebook 缓存（CLI 全量约 8s，缓存 5 分钟）
 let kaggleCache = null;
