@@ -1,0 +1,15 @@
+# 运行时状态（每次采集都会写，不进版本库；首次启动会从 seed 自动生成）
+data/*.json
+data/*.bak*
+!data/.gitkeep
+
+# 依赖与临时产物
+node_modules/
+temp/
+*.log
+*.tmp
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+desktop.ini

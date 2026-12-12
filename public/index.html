@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CloudDeck · 多云主机控制台</title>
+<link rel="stylesheet" href="/styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234c8dff'/><path d='M9 21h13a4 4 0 0 0 .6-8A6 6 0 0 0 11 12a4.5 4.5 0 0 0-2 9Z' fill='white' opacity='.9'/></svg>" />
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><circle cx="7" cy="7.5" r="1"/><circle cx="7" cy="16.5" r="1"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7.5Z"/><path d="M3 9.5h18"/><circle cx="16.5" cy="14.5" r="1.2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 16V11a6 6 0 1 0-12 0v5l-1.5 2.5h15L18 16Z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6.5 19h11a4.5 4.5 0 0 0 .7-8.95A6.5 6.5 0 0 0 6 11.5 4 4 0 0 0 6.5 19Z"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 0 5.5 15"/></symbol>
+</svg>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="ico"><use href="#i-cloud"/></svg></div>
+      <div class="brand-text"><strong>CloudDeck</strong><span>多云主机控制台</span></div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item" data-view="overview"><svg class="ico"><use href="#i-grid"/></svg><span>总览</span></button>
+      <button class="nav-item" data-view="hosts"><svg class="ico"><use href="#i-server"/></svg><span>云主机</span><em id="nav-host-count" class="nav-badge"></em></button>
+      <button class="nav-item" data-view="billing"><svg class="ico"><use href="#i-wallet"/></svg><span>账单分析</span></button>
+      <button class="nav-item" data-view="alerts"><svg class="ico"><use href="#i-bell"/></svg><span>告警中心</span><em id="nav-alert-count" class="nav-badge danger"></em></button>
+      <button class="nav-item" data-view="settings"><svg class="ico"><use href="#i-settings"/></svg><span>设置</span></button>
+    </nav>
+
+    <div class="nav-section">
+      <div class="nav-section-title">服务商</div>
+      <div id="provider-nav" class="provider-nav"></div>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="live-dot"><i></i><span>采集正常 · 3s 刷新</span></div>
+      <div class="foot-meta">数据本地存储 · v1.0</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="page-title">总览</h1>
+        <div id="page-sub" class="page-sub">全部云服务商 · 实时资源与成本</div>
+      </div>
+      <div class="top-actions">
+        <div class="search-box">
+          <svg class="ico"><use href="#i-search"/></svg>
+          <input id="global-search" type="text" placeholder="搜索主机 / 区域 / 标签" autocomplete="off" />
+        </div>
+        <button class="btn ghost icon-only" id="btn-refresh" title="立即刷新"><svg class="ico"><use href="#i-refresh"/></svg></button>
+        <button class="btn" id="btn-aws"><svg class="ico"><use href="#i-cloud"/></svg><span>接入 AWS</span></button>
+        <button class="btn primary" id="btn-add"><svg class="ico"><use href="#i-plus"/></svg><span>添加主机</span></button>
+      </div>
+    </header>
+    <div id="view" class="view"></div>
+  </main>
+</div>
+
+<!-- 主机详情抽屉 -->
+<div id="drawer-mask" class="mask"></div>
+<aside id="drawer" class="drawer" aria-hidden="true">
+  <div id="drawer-body"></div>
+</aside>
+
+<!-- 接入 AWS 弹窗 -->
+<div id="aws-mask" class="mask"></div>
+<div id="aws-modal" class="modal" aria-hidden="true">
+  <div class="modal-head">
+    <h2>接入 AWS · EC2 + Cost Explorer</h2>
+    <button class="btn ghost icon-only" id="aws-close"><svg class="ico"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="aws-body">
+    <div id="aws-status" class="aws-status">检查中…</div>
+    <div class="form-row">
+      <label>区域<input id="aws-region" placeholder="us-east-2" /></label>
+      <label>CLI profile（可选）<input id="aws-profile" placeholder="default / agent-toolkit" /></label>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin:4px 0 10px">
+      <button class="btn sm" id="aws-scan">扫描 EC2 实例</button>
+      <span id="aws-hint" class="panel-sub" style="margin:0"></span>
+    </div>
+    <div id="aws-list" class="aws-list"></div>
+    <label class="aws-opt"><input type="checkbox" id="aws-replace-mock" checked /> 导入后移除 AWS 的模拟主机（演示数据）</label>
+    <div class="aws-foot">
+      <span class="panel-sub" id="aws-count">尚未扫描</span>
+      <div style="flex:1"></div>
+      <button class="btn primary sm" id="aws-import" disabled>导入选中</button>
+    </div>
+  </div>
+</div>
+
+<!-- 添加主机弹窗 -->
+<div id="modal-mask" class="mask"></div>
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="modal-head">
+    <h2>登记一台云主机</h2>
+    <button class="btn ghost icon-only" id="modal-close"><svg class="ico"><use href="#i-close"/></svg></button>
+  </div>
+  <form id="host-form" class="form">
+    <div class="form-row">
+      <label>服务商<select name="providerId" id="f-provider" required></select></label>
+      <label>主机名称<input name="name" placeholder="prod-web-01" required /></label>
+    </div>
+    <div class="form-row">
+      <label>区域 / 机房<input name="region" placeholder="us-east-1 / sg-sgp05" /></label>
+      <label>用途 / 角色<input name="role" placeholder="Web 前端 / 代理节点 / 训练" /></label>
+    </div>
+    <div class="form-row">
+      <label>采集方式
+        <select name="mode" id="f-mode">
+          <option value="mock">模拟数据（平台 API 未接入时）</option>
+          <option value="ssh">SSH 只读采集（推荐）</option>
+          <option value="instabox">InstaBox CLI 采集（免费机无入站 IP）</option>
+        </select>
+      </label>
+      <label>SSH 别名 / 地址<input name="sshAlias" placeholder="altare-app 或 root@1.2.3.4" /></label>
+    </div>
+    <div class="form-row">
+      <label>InstaBox 机器名<input name="instaboxName" placeholder="instabox ls 里的 name，例如 app" /></label>
+      <label>InstaBox 账号<select name="instaboxProfile">
+        <option value="">默认账号（~/.config/instabox）</option>
+      </select></label>
+    </div>
+    <div class="form-row four">
+      <label>vCPU<input name="vcpu" type="number" min="1" value="2" /></label>
+      <label>内存 GB<input name="ramGB" type="number" min="1" value="2" /></label>
+      <label>磁盘 GB<input name="diskGB" type="number" min="5" value="20" /></label>
+      <label>GPU<input name="gpu" placeholder="A10 24G / 空" /></label>
+    </div>
+    <div class="form-row">
+      <label>每小时成本 USD<input name="costPerHour" type="number" step="0.0001" value="0.012" /></label>
+      <label>标签<input name="tags" placeholder="生产, 沙箱（逗号分隔）" /></label>
+    </div>
+    <label class="full">备注<textarea name="note" rows="2" placeholder="这台机器跑什么、有什么坑"></textarea></label>
+    <div class="modal-foot">
+      <span class="hint">SSH 方式需要 ~/.ssh/config 里有对应别名，且已配置免密登录</span>
+      <button type="submit" class="btn primary">登记主机</button>
+    </div>
+  </form>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

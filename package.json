@@ -1,0 +1,14 @@
+{
+  "name": "clouddeck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CloudDeck —— 多云主机监控与成本控制台（AWS / Altare / InstaBox / Kaggle / Simular / 自建 VPS）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "reset": "node -e \"require('fs').rmSync('data/store.json',{force:true})\" && node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
