@@ -4,6 +4,14 @@
 
 零外部依赖，只用 Node 内置模块；数据落在 `data/store.json`，不上传任何云端。
 
+## 效果预览
+
+下面 38 秒的导览**带中文解说旁白**，依次讲解总览、云主机、主机详情、账单分析、告警中心、设置六个界面，打开即见系统最终效果：
+
+![CloudDeck 操作导览](docs/demo/clouddeck-demo.gif)
+
+> 更清晰的高清版本：[下载 MP4（1920×1080，带中文解说 + 背景音乐，12 MB）](docs/demo/clouddeck-demo.mp4) · 视频由项目内 [Remotion 源码](remotion-videos/) 生成，改文字或换截图后可重新渲染。GIF 无音轨，MP4 含旁白与 BGM（语音由 edge-tts 合成、音乐程序化生成，均无版权风险）。
+
 ## 启动
 
 ```bash

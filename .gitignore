@@ -9,6 +9,12 @@ temp/
 *.log
 *.tmp
 
+# 视频渲染中间产物（最终交付在 docs/demo/）
+remotion-videos/out/
+
+# WorkBuddy 本地工作记忆
+.workbuddy/memory/
+
 # 系统垃圾
 .DS_Store
 Thumbs.db
